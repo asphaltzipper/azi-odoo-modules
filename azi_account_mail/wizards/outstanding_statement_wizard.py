@@ -69,9 +69,10 @@ class OutstandingStatementWizard(models.TransientModel):
                                                       ['subject', 'body_html', 'email_from', 'email_to', 'partner_to'])
 
                 if isinstance(mail_values, dict):
+                    recipient_ids =[(4, mail_part.id) for mail_part in mail_partner]
                     mail_values.update({
                         'attachment_ids': [(4, attachment.id)],
-                        'recipient_ids': [(4, mail_partner.id)],
+                        'recipient_ids': recipient_ids,
                         'model': 'res.partner',
                         'res_id': partner.id,
                     })
